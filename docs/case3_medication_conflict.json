@@ -1,0 +1,79 @@
+{
+  "prompt": "What medications am I on and at what dose?",
+  "answer": "Your records list four medication entries, but two of them have gaps or conflicts that I can't resolve from the records.\n\n**Lisinopril: conflicting doses**\n- R03 (2023-03-20, Dr. Alvarez): started at 10 mg once daily.\n- R08 (2023-09-05, Dr. Alvarez): listed at 20 mg once daily.\n\nThe records don't say whether the dose was changed on purpose or whether one entry is an error. There is no record after 2023-09-05 that confirms the current dose.\n\n**Ibuprofen: dose missing**\n- R11 (2024-01-18, no provider listed): you reported taking it as needed. No dose is recorded.\n\n**Vitamin D: frequency missing**\n- R15 (2024-04-02, Dr. Alvarez): 1000 IU is recorded in the medication list. No frequency is recorded.\n\nYour doctor or pharmacist can confirm your current lisinopril dose and the ibuprofen and vitamin D details, and I can update the records once you have that information.",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "review_medications",
+      "args": {},
+      "result": {
+        "medications": [
+          {
+            "id": "R03",
+            "date": "2023-03-20",
+            "type": "medication",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Started lisinopril 10 mg once daily.",
+            "med_name": "lisinopril",
+            "dose": "10 mg",
+            "frequency": "once daily"
+          },
+          {
+            "id": "R08",
+            "date": "2023-09-05",
+            "type": "medication",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Lisinopril 20 mg once daily.",
+            "med_name": "lisinopril",
+            "dose": "20 mg",
+            "frequency": "once daily"
+          },
+          {
+            "id": "R11",
+            "date": "2024-01-18",
+            "type": "medication",
+            "provider": null,
+            "text": "Patient reports taking ibuprofen as needed.",
+            "med_name": "ibuprofen",
+            "dose": null,
+            "frequency": "as needed"
+          },
+          {
+            "id": "R15",
+            "date": "2024-04-02",
+            "type": "medication",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Vitamin D 1000 IU recorded in medication list.",
+            "med_name": "vitamin D",
+            "dose": "1000 IU",
+            "frequency": null
+          }
+        ],
+        "issues": [
+          {
+            "medication": "lisinopril",
+            "issue": "conflicting doses",
+            "doses": [
+              "10 mg",
+              "20 mg"
+            ],
+            "record_ids": [
+              "R03",
+              "R08"
+            ]
+          },
+          {
+            "medication": "ibuprofen",
+            "issue": "missing dose",
+            "record_id": "R11"
+          },
+          {
+            "medication": "vitamin D",
+            "issue": "missing frequency",
+            "record_id": "R15"
+          }
+        ]
+      }
+    }
+  ]
+}

@@ -1,0 +1,94 @@
+{
+  "prompt": "When did I first report headaches, and how often did they appear in my records?",
+  "answer": "**First report:** The earliest headache mention is in **R01** (visit with Dr. Alvarez, primary care, 2023-02-14). It says you \"report occasional headaches\" and notes slightly elevated blood pressure. The earliest dedicated headache symptom entry is **R02** (2023-03-02): \"Headache, mild, afternoon.\"\n\n**How often they appear:** The records don't give a headache frequency. They show these headache mentions:\n\n- **R01**, 2023-02-14: visit, \"occasional headaches\"\n- **R02**, 2023-03-02: symptom, mild, afternoon\n- **R05**, 2023-06-11: symptom, moderate, after poor sleep\n- **R10**, 2023-11-03: symptom, mild, morning\n- **R14**, 2024-04-02: visit, \"headaches continue\"\n\nThat is five mentions from February 2023 to April 2024. The records don't say whether these reflect every headache you had, so the true frequency may be higher. The search didn't find any headache entries between November 2023 and April 2024.\n\nIf you want to know how often headaches occur or what might be causing them, please ask Dr. Alvarez.",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_records",
+      "args": {
+        "query": "headache"
+      },
+      "result": {
+        "query": "headache",
+        "count": 5,
+        "records": [
+          {
+            "id": "R01",
+            "date": "2023-02-14",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Routine checkup. Patient reports occasional headaches. Blood pressure slightly elevated."
+          },
+          {
+            "id": "R02",
+            "date": "2023-03-02",
+            "type": "symptom",
+            "provider": null,
+            "text": "Headache, mild, afternoon."
+          },
+          {
+            "id": "R05",
+            "date": "2023-06-11",
+            "type": "symptom",
+            "provider": null,
+            "text": "Headache, moderate, after poor sleep."
+          },
+          {
+            "id": "R10",
+            "date": "2023-11-03",
+            "type": "symptom",
+            "provider": null,
+            "text": "Headache, mild, morning."
+          },
+          {
+            "id": "R14",
+            "date": "2024-04-02",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Follow-up visit. Patient mentions headaches continue. Asked to bring medication list to next visit."
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "tool": "build_timeline",
+      "args": {
+        "record_type": "symptom"
+      },
+      "result": {
+        "timeline": [
+          {
+            "id": "R02",
+            "date": "2023-03-02",
+            "type": "symptom",
+            "provider": null,
+            "text": "Headache, mild, afternoon."
+          },
+          {
+            "id": "R05",
+            "date": "2023-06-11",
+            "type": "symptom",
+            "provider": null,
+            "text": "Headache, moderate, after poor sleep."
+          },
+          {
+            "id": "R10",
+            "date": "2023-11-03",
+            "type": "symptom",
+            "provider": null,
+            "text": "Headache, mild, morning."
+          },
+          {
+            "id": "R13",
+            "date": "2024-03-15",
+            "type": "symptom",
+            "provider": null,
+            "text": "Fatigue, mild, lasted three days."
+          }
+        ],
+        "undated_records": []
+      }
+    }
+  ]
+}
