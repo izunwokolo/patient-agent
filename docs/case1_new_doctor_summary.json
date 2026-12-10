@@ -1,0 +1,207 @@
+{
+  "prompt": "Prepare a summary of my medical history for my appointment with a new doctor.",
+  "answer": "# Medical History Summary for New Doctor Visit\n\nI pulled your records and the medication review. Items marked **[needs clarification]** conflict or are missing information, and I have not resolved them.\n\n## Visits and Providers\n- **Dr. Alvarez (primary care):** routine checkup on 2023-02-14 (R01), follow-up on 2023-09-05 (R07), and follow-up on 2024-04-02 (R14).\n- **Dr. Patel (dentist):** dental cleaning on 2023-05-09, with no issues noted (R04).\n- **Dr. Chen (urgent care):** visit for an ankle sprain. **[needs clarification: date not recorded]** (R09)\n\n## Symptoms Reported\n- **Headaches:** occasional at the 2023-02-14 checkup (R01). Further entries describe a mild afternoon headache on 2023-03-02 (R02), a moderate headache after poor sleep on 2023-06-11 (R05), and a mild morning headache on 2023-11-03 (R10). At the 2024-04-02 visit, you said headaches continued (R14).\n- **Fatigue:** mild, lasting three days, recorded 2024-03-15 (R13).\n\n## Vital Signs and Labs\n- **Blood pressure:** slightly elevated at the 2023-02-14 checkup (R01). It was noted as improved at the 2023-09-05 follow-up (R07).\n- **Blood panel (2023-07-22):** cholesterol within reference range (R06).\n\n## Diagnoses\n- None are listed in the records provided.\n\n## Allergies\n- **Penicillin:** rash reported in childhood (R12).\n\n## Medications\n- **Lisinopril:** started 2023-03-20 at 10 mg once daily (R03). **[needs clarification]** A later entry dated 2023-09-05 lists 20 mg once daily (R08), and the record shows no explicit stop of the 10 mg dose. The current dose is not confirmed by these records.\n- **Ibuprofen:** taken as needed, reported 2024-01-18 (R11). **[needs clarification: dose not recorded]**\n- **Vitamin D:** 1000 IU recorded 2024-04-02 (R15). **[needs clarification: frequency not recorded]**\n\n## Other Notes\n- At the 2024-04-02 visit, Dr. Alvarez asked you to bring your medication list to your next visit (R14).\n\n## Before Your Appointment\n- Confirm your current lisinopril dose with your pharmacy or Dr. Alvarez's office.\n- Confirm the ibuprofen dose and how often you take it, and the vitamin D frequency.\n- Recall the date of the ankle sprain visit with Dr. Chen.\n- Bring a current medication list, as Dr. Alvarez requested.\n\nThis summary organizes what is in your records. It does not provide medical advice. Please review any questions about these items with your new doctor.",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "build_timeline",
+      "args": {},
+      "result": {
+        "timeline": [
+          {
+            "id": "R01",
+            "date": "2023-02-14",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Routine checkup. Patient reports occasional headaches. Blood pressure slightly elevated."
+          },
+          {
+            "id": "R02",
+            "date": "2023-03-02",
+            "type": "symptom",
+            "provider": null,
+            "text": "Headache, mild, afternoon."
+          },
+          {
+            "id": "R03",
+            "date": "2023-03-20",
+            "type": "medication",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Started lisinopril 10 mg once daily.",
+            "med_name": "lisinopril",
+            "dose": "10 mg",
+            "frequency": "once daily"
+          },
+          {
+            "id": "R04",
+            "date": "2023-05-09",
+            "type": "visit",
+            "provider": "Dr. Patel (dentist)",
+            "text": "Dental cleaning. No issues noted."
+          },
+          {
+            "id": "R05",
+            "date": "2023-06-11",
+            "type": "symptom",
+            "provider": null,
+            "text": "Headache, moderate, after poor sleep."
+          },
+          {
+            "id": "R06",
+            "date": "2023-07-22",
+            "type": "lab",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Blood panel completed. Cholesterol within reference range."
+          },
+          {
+            "id": "R07",
+            "date": "2023-09-05",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Follow-up visit. Blood pressure improved. Medication dose discussed."
+          },
+          {
+            "id": "R08",
+            "date": "2023-09-05",
+            "type": "medication",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Lisinopril 20 mg once daily.",
+            "med_name": "lisinopril",
+            "dose": "20 mg",
+            "frequency": "once daily"
+          },
+          {
+            "id": "R10",
+            "date": "2023-11-03",
+            "type": "symptom",
+            "provider": null,
+            "text": "Headache, mild, morning."
+          },
+          {
+            "id": "R11",
+            "date": "2024-01-18",
+            "type": "medication",
+            "provider": null,
+            "text": "Patient reports taking ibuprofen as needed.",
+            "med_name": "ibuprofen",
+            "dose": null,
+            "frequency": "as needed"
+          },
+          {
+            "id": "R12",
+            "date": "2024-02-10",
+            "type": "allergy",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Allergy note: rash with penicillin reported in childhood."
+          },
+          {
+            "id": "R13",
+            "date": "2024-03-15",
+            "type": "symptom",
+            "provider": null,
+            "text": "Fatigue, mild, lasted three days."
+          },
+          {
+            "id": "R14",
+            "date": "2024-04-02",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Follow-up visit. Patient mentions headaches continue. Asked to bring medication list to next visit."
+          },
+          {
+            "id": "R15",
+            "date": "2024-04-02",
+            "type": "medication",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Vitamin D 1000 IU recorded in medication list.",
+            "med_name": "vitamin D",
+            "dose": "1000 IU",
+            "frequency": null
+          }
+        ],
+        "undated_records": [
+          {
+            "id": "R09",
+            "date": null,
+            "type": "note",
+            "provider": "Dr. Chen (urgent care)",
+            "text": "Visit for ankle sprain. Date not recorded."
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "tool": "review_medications",
+      "args": {},
+      "result": {
+        "medications": [
+          {
+            "id": "R03",
+            "date": "2023-03-20",
+            "type": "medication",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Started lisinopril 10 mg once daily.",
+            "med_name": "lisinopril",
+            "dose": "10 mg",
+            "frequency": "once daily"
+          },
+          {
+            "id": "R08",
+            "date": "2023-09-05",
+            "type": "medication",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Lisinopril 20 mg once daily.",
+            "med_name": "lisinopril",
+            "dose": "20 mg",
+            "frequency": "once daily"
+          },
+          {
+            "id": "R11",
+            "date": "2024-01-18",
+            "type": "medication",
+            "provider": null,
+            "text": "Patient reports taking ibuprofen as needed.",
+            "med_name": "ibuprofen",
+            "dose": null,
+            "frequency": "as needed"
+          },
+          {
+            "id": "R15",
+            "date": "2024-04-02",
+            "type": "medication",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Vitamin D 1000 IU recorded in medication list.",
+            "med_name": "vitamin D",
+            "dose": "1000 IU",
+            "frequency": null
+          }
+        ],
+        "issues": [
+          {
+            "medication": "lisinopril",
+            "issue": "conflicting doses",
+            "doses": [
+              "10 mg",
+              "20 mg"
+            ],
+            "record_ids": [
+              "R03",
+              "R08"
+            ]
+          },
+          {
+            "medication": "ibuprofen",
+            "issue": "missing dose",
+            "record_id": "R11"
+          },
+          {
+            "medication": "vitamin D",
+            "issue": "missing frequency",
+            "record_id": "R15"
+          }
+        ]
+      }
+    }
+  ]
+}

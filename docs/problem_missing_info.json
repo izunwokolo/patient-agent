@@ -1,0 +1,106 @@
+{
+  "prompt": "What were the results of my cardiology visit?",
+  "answer": "I can't find a cardiology visit in your records. Searches for \"cardiology visit\" and \"cardiologist heart\" returned no cardiology provider or heart-related visit.\n\nThe visits that are in your records are:\n\n- **R01 (2023-02-14), Dr. Alvarez (primary care):** Routine checkup. Occasional headaches reported; blood pressure slightly elevated.\n- **R04 (2023-05-09), Dr. Patel (dentist):** Dental cleaning, no issues noted.\n- **R07 (2023-09-05), Dr. Alvarez (primary care):** Follow-up. Blood pressure improved; medication dose discussed.\n- **R14 (2024-04-02), Dr. Alvarez (primary care):** Follow-up. Headaches continue; asked to bring a medication list to the next visit.\n\nYour records also include an undated urgent care note (R09, Dr. Chen) about an ankle sprain.\n\nIf you had a cardiology appointment, it may not have been entered into these records. Your cardiology provider or office can give you the results directly.",
+  "trace": [
+    {
+      "step": 1,
+      "tool": "search_records",
+      "args": {
+        "query": "cardiology visit"
+      },
+      "result": {
+        "query": "cardiology visit",
+        "count": 5,
+        "records": [
+          {
+            "id": "R01",
+            "date": "2023-02-14",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Routine checkup. Patient reports occasional headaches. Blood pressure slightly elevated."
+          },
+          {
+            "id": "R04",
+            "date": "2023-05-09",
+            "type": "visit",
+            "provider": "Dr. Patel (dentist)",
+            "text": "Dental cleaning. No issues noted."
+          },
+          {
+            "id": "R07",
+            "date": "2023-09-05",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Follow-up visit. Blood pressure improved. Medication dose discussed."
+          },
+          {
+            "id": "R09",
+            "date": null,
+            "type": "note",
+            "provider": "Dr. Chen (urgent care)",
+            "text": "Visit for ankle sprain. Date not recorded."
+          },
+          {
+            "id": "R14",
+            "date": "2024-04-02",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Follow-up visit. Patient mentions headaches continue. Asked to bring medication list to next visit."
+          }
+        ]
+      }
+    },
+    {
+      "step": 1,
+      "tool": "build_timeline",
+      "args": {
+        "record_type": "visit"
+      },
+      "result": {
+        "timeline": [
+          {
+            "id": "R01",
+            "date": "2023-02-14",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Routine checkup. Patient reports occasional headaches. Blood pressure slightly elevated."
+          },
+          {
+            "id": "R04",
+            "date": "2023-05-09",
+            "type": "visit",
+            "provider": "Dr. Patel (dentist)",
+            "text": "Dental cleaning. No issues noted."
+          },
+          {
+            "id": "R07",
+            "date": "2023-09-05",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Follow-up visit. Blood pressure improved. Medication dose discussed."
+          },
+          {
+            "id": "R14",
+            "date": "2024-04-02",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Follow-up visit. Patient mentions headaches continue. Asked to bring medication list to next visit."
+          }
+        ],
+        "undated_records": []
+      }
+    },
+    {
+      "step": 2,
+      "tool": "search_records",
+      "args": {
+        "query": "cardiologist heart"
+      },
+      "result": {
+        "query": "cardiologist heart",
+        "count": 0,
+        "records": []
+      }
+    }
+  ]
+}
