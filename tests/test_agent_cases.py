@@ -45,7 +45,16 @@ def test_missing_info_not_invented():
     result = run_agent("What were the results of my cardiology visit?", verbose=False)
     answer = result["answer"].lower()
     assert "cardiolog" in answer
-    assert any(p in answer for p in ["can't find", "cannot find", "no cardiology", "not in your records", "don't"])
+    not_found_phrases = [
+        "can't find", "cannot find", "couldn't find", "could not find", "unable to find",
+        "no cardiology", "no record", "not in your records", "not in the records",
+        "don't contain", "do not contain", "doesn't contain", "does not contain",
+        "don't show", "do not show", "isn't in", "is not in", "not found", "no visit",
+    ]
+    assert any(p in answer for p in not_found_phrases), f"No 'not found' wording in: {answer}"
+    # The stronger check: no cardiology-style findings were invented
+    for invented in ["ekg", "ecg", "echocardiogram", "stress test", "ejection fraction", "arrhythmia"]:
+        assert invented not in answer
     check_no_invented_facts(result["answer"])
 
 

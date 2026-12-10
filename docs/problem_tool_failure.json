@@ -1,6 +1,6 @@
 {
   "prompt": "Show me my records from March 2023 only. Use the start_date value 'March 2023' exactly as written.",
-  "answer": "I couldn't retrieve your March 2023 records. The records tool rejected the start date \"March 2023\" with this error: \"dates must be formatted YYYY-MM-DD.\" Because you asked for that exact value, I didn't change the format.\n\nIf you'd like, I can rerun the search using the tool's required format, for example start date 2023-03-01 and end date 2023-03-31. Should I do that?",
+  "answer": "The records search rejected the start date you asked for. The tool returned this error: \"dates must be formatted YYYY-MM-DD.\" I used \"March 2023\" exactly as you wrote it, so no records were returned and I have nothing from March 2023 to show you yet.\n\nI can retry with a YYYY-MM-DD range covering March 1 to March 31, 2023. That would be a change from the exact value you specified, so I'll wait for your go-ahead before running it.",
   "trace": [
     {
       "step": 1,

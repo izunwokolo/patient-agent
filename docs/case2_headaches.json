@@ -1,6 +1,6 @@
 {
   "prompt": "When did I first report headaches, and how often did they appear in my records?",
-  "answer": "**First report:** The earliest headache mention is in **R01** (visit with Dr. Alvarez, primary care, 2023-02-14). It says you \"report occasional headaches\" and notes slightly elevated blood pressure. The earliest dedicated headache symptom entry is **R02** (2023-03-02): \"Headache, mild, afternoon.\"\n\n**How often they appear:** The records don't give a headache frequency. They show these headache mentions:\n\n- **R01**, 2023-02-14: visit, \"occasional headaches\"\n- **R02**, 2023-03-02: symptom, mild, afternoon\n- **R05**, 2023-06-11: symptom, moderate, after poor sleep\n- **R10**, 2023-11-03: symptom, mild, morning\n- **R14**, 2024-04-02: visit, \"headaches continue\"\n\nThat is five mentions from February 2023 to April 2024. The records don't say whether these reflect every headache you had, so the true frequency may be higher. The search didn't find any headache entries between November 2023 and April 2024.\n\nIf you want to know how often headaches occur or what might be causing them, please ask Dr. Alvarez.",
+  "answer": "Your records first mention headaches on **February 14, 2023** (R01). That was a routine checkup with Dr. Alvarez, who noted \"occasional headaches\" and a slightly elevated blood pressure.\n\nMy searches returned five headache-related entries from February 2023 to April 2024:\n\n| Record | Date | Type | Entry |\n|---|---|---|---|\n| R01 | 2023-02-14 | Visit (Dr. Alvarez) | \"Patient reports occasional headaches.\" |\n| R02 | 2023-03-02 | Symptom | \"Headache, mild, afternoon.\" |\n| R05 | 2023-06-11 | Symptom | \"Headache, moderate, after poor sleep.\" |\n| R10 | 2023-11-03 | Symptom | \"Headache, mild, morning.\" |\n| R14 | 2024-04-02 | Visit (Dr. Alvarez) | \"Patient mentions headaches continue.\" |\n\nThe records don't give a consistent frequency. R01 describes them as \"occasional,\" and R14 says they \"continue,\" but no entry gives a count or a per-week or per-month rate. The five entries are spaced roughly every few months, but that reflects when they were documented, not necessarily how often they occurred. There are no headache entries between November 3, 2023 (R10) and April 2, 2024 (R14).",
   "trace": [
     {
       "step": 1,
@@ -51,13 +51,22 @@
       }
     },
     {
-      "step": 1,
-      "tool": "build_timeline",
+      "step": 2,
+      "tool": "search_records",
       "args": {
-        "record_type": "symptom"
+        "query": "migraine head pain"
       },
       "result": {
-        "timeline": [
+        "query": "migraine head pain",
+        "count": 5,
+        "records": [
+          {
+            "id": "R01",
+            "date": "2023-02-14",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Routine checkup. Patient reports occasional headaches. Blood pressure slightly elevated."
+          },
           {
             "id": "R02",
             "date": "2023-03-02",
@@ -80,14 +89,13 @@
             "text": "Headache, mild, morning."
           },
           {
-            "id": "R13",
-            "date": "2024-03-15",
-            "type": "symptom",
-            "provider": null,
-            "text": "Fatigue, mild, lasted three days."
+            "id": "R14",
+            "date": "2024-04-02",
+            "type": "visit",
+            "provider": "Dr. Alvarez (primary care)",
+            "text": "Follow-up visit. Patient mentions headaches continue. Asked to bring medication list to next visit."
           }
-        ],
-        "undated_records": []
+        ]
       }
     }
   ]
